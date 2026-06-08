@@ -1,5 +1,5 @@
-import { useState } from 'react'
 import { Link } from 'react-router-dom'
+import InviteButton from '../components/InviteButton'
 
 const NAVI_URL = 'https://chatgpt.com/g/g-6a2665e7f84c81919fd84c3b21a7ada9-ex-fundies-navigator'
 
@@ -25,18 +25,6 @@ const sharingSteps = [
 ]
 
 export default function Home() {
-  const [submitted, setSubmitted] = useState(false)
-  const [form, setForm] = useState({ name: '', email: '', why: '', interest: '' })
-
-  function handleChange(e) {
-    setForm(f => ({ ...f, [e.target.name]: e.target.value }))
-  }
-
-  function handleSubmit(e) {
-    e.preventDefault()
-    setSubmitted(true)
-  }
-
   return (
     <>
       {/* ── Hero ── */}
@@ -52,7 +40,7 @@ export default function Home() {
             Listen if you need.
           </p>
           <div className="gap-row">
-            <Link to="/meetings" className="btn btn-primary">Request an Invite</Link>
+            <InviteButton />
             <Link to="/guidelines" className="btn btn-outline">Read the Guidelines</Link>
           </div>
         </div>
@@ -214,73 +202,16 @@ export default function Home() {
 
       <hr className="divider" />
 
-      {/* ── Invite form ── */}
+      {/* ── Invite CTA ── */}
       <section className="section" id="invite">
         <div className="container">
-          <span className="section-label">Request an invite</span>
+          <span className="section-label">Ready when you are</span>
           <h2>Come as you are.</h2>
-          <p style={{ color: 'var(--text-muted)', marginTop: '0.5rem', marginBottom: '2rem' }}>
-            Fill this out and someone from the circle will be in touch.
+          <p style={{ color: 'var(--text-muted)', marginTop: '0.5rem', marginBottom: '1.75rem', maxWidth: '52ch' }}>
+            You can share as much or as little as you like. You are welcome to remain
+            completely anonymous.
           </p>
-
-          {submitted ? (
-            <div className="form-success" role="alert">
-              <strong>Thank you.</strong> This prototype form is not connected yet,
-              but your interest has been noted for the site preview.
-            </div>
-          ) : (
-            <form onSubmit={handleSubmit} style={{ maxWidth: '520px' }} noValidate>
-              <div className="form-group">
-                <label htmlFor="invite-name">Name or alias</label>
-                <input
-                  id="invite-name"
-                  name="name"
-                  type="text"
-                  autoComplete="name"
-                  value={form.name}
-                  onChange={handleChange}
-                  placeholder="Whatever you are comfortable using"
-                />
-              </div>
-              <div className="form-group">
-                <label htmlFor="invite-email">Email</label>
-                <input
-                  id="invite-email"
-                  name="email"
-                  type="email"
-                  autoComplete="email"
-                  value={form.email}
-                  onChange={handleChange}
-                  placeholder="your@email.com"
-                />
-              </div>
-              <div className="form-group">
-                <label htmlFor="invite-why">What brings you here?</label>
-                <textarea
-                  id="invite-why"
-                  name="why"
-                  value={form.why}
-                  onChange={handleChange}
-                  placeholder="Share as much or as little as you like."
-                />
-              </div>
-              <div className="form-group">
-                <label htmlFor="invite-interest">I am interested in…</label>
-                <select
-                  id="invite-interest"
-                  name="interest"
-                  value={form.interest}
-                  onChange={handleChange}
-                >
-                  <option value="">Select one</option>
-                  <option value="attending">Attending a circle</option>
-                  <option value="starting">Starting a circle</option>
-                  <option value="both">Both</option>
-                </select>
-              </div>
-              <button type="submit" className="btn btn-primary">Submit</button>
-            </form>
-          )}
+          <InviteButton />
         </div>
       </section>
     </>

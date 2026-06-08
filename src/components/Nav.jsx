@@ -1,10 +1,12 @@
 import { useState } from 'react'
 import { Link, NavLink } from 'react-router-dom'
+import { useInvite } from '../context/InviteContext'
 
 const NAVI_URL = 'https://chatgpt.com/g/g-6a2665e7f84c81919fd84c3b21a7ada9-ex-fundies-navigator'
 
 export default function Nav() {
   const [open, setOpen] = useState(false)
+  const { openInvite } = useInvite()
 
   return (
     <nav className="nav" aria-label="Main navigation">
@@ -68,9 +70,13 @@ export default function Nav() {
           </li>
 
           <li className="nav-cta">
-            <NavLink to="/meetings" onClick={() => setOpen(false)}>
+            <button
+              className="nav-cta-btn"
+              onClick={() => { setOpen(false); openInvite() }}
+              type="button"
+            >
               Request an Invite
-            </NavLink>
+            </button>
           </li>
         </ul>
       </div>

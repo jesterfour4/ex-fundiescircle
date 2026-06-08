@@ -532,15 +532,34 @@ p:last-child {
   color: var(--text);
 }
 
-.nav-links .nav-cta a {
+.nav-links .nav-cta a,
+.nav-cta-btn {
   background: var(--btn);
-  color: #fff;
+  color: #fff !important;
   padding: 0.4rem 0.9rem;
+  border: none;
+  border-radius: var(--radius);
+  font-family: inherit;
+  font-size: 0.92rem;
+  cursor: pointer;
+  text-decoration: none;
+  display: block;
+  width: 100%;
+  text-align: left;
+  line-height: 1.5;
 }
 
-.nav-links .nav-cta a:hover {
+.nav-links .nav-cta a:hover,
+.nav-cta-btn:hover {
   background: var(--btn-hover);
-  color: #fff;
+  color: #fff !important;
+}
+
+@media (min-width: 641px) {
+  .nav-cta-btn {
+    width: auto;
+    display: inline-block;
+  }
 }
 
 /* Hamburger toggle — shown only on mobile */
@@ -699,6 +718,196 @@ p:last-child {
 .text-muted { color: var(--text-muted); }
 .text-center { text-align: center; }
 .italic { font-style: italic; }
+
+/* ── Modal backdrop ── */
+.modal-backdrop {
+  position: fixed;
+  inset: 0;
+  background: rgba(44, 36, 22, 0.45);
+  z-index: 400;
+  animation: fadeIn 0.18s ease;
+}
+
+@keyframes fadeIn {
+  from { opacity: 0; }
+  to   { opacity: 1; }
+}
+
+/* ── Invite modal ── */
+.invite-modal {
+  position: fixed;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  z-index: 401;
+  background: var(--bg);
+  border-top: 1px solid var(--border);
+  border-radius: 14px 14px 0 0;
+  box-shadow: 0 -4px 32px rgba(44, 36, 22, 0.16);
+  max-height: 92dvh;
+  overflow-y: auto;
+  animation: slideUp 0.22s ease;
+}
+
+@keyframes slideUp {
+  from { transform: translateY(40px); opacity: 0; }
+  to   { transform: translateY(0);    opacity: 1; }
+}
+
+@media (min-width: 600px) {
+  .invite-modal {
+    top: 50%;
+    bottom: auto;
+    left: 50%;
+    right: auto;
+    transform: translate(-50%, -50%);
+    width: min(520px, calc(100vw - 2rem));
+    max-height: 90dvh;
+    border-radius: 12px;
+    border: 1px solid var(--border);
+    animation: popIn 0.2s ease;
+  }
+
+  @keyframes popIn {
+    from { transform: translate(-50%, -48%); opacity: 0; }
+    to   { transform: translate(-50%, -50%); opacity: 1; }
+  }
+}
+
+.invite-modal-header {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 1rem;
+  padding: 1.5rem 1.25rem 1rem;
+  border-bottom: 1px solid var(--border);
+  position: sticky;
+  top: 0;
+  background: var(--bg);
+  z-index: 1;
+}
+
+@media (min-width: 480px) {
+  .invite-modal-header {
+    padding: 1.5rem 1.75rem 1rem;
+  }
+}
+
+.invite-modal-title {
+  font-size: 1.25rem;
+  margin-bottom: 0.2rem;
+}
+
+.invite-modal-sub {
+  font-size: 0.88rem;
+  color: var(--text-muted);
+  margin: 0;
+  font-style: italic;
+}
+
+.modal-close {
+  background: none;
+  border: none;
+  cursor: pointer;
+  color: var(--text-muted);
+  padding: 0.25rem;
+  min-width: 36px;
+  min-height: 36px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: var(--radius);
+  flex-shrink: 0;
+  transition: background 0.15s, color 0.15s;
+}
+
+.modal-close:hover {
+  background: var(--bg-card);
+  color: var(--text);
+}
+
+.invite-modal-body {
+  padding: 1.25rem;
+}
+
+@media (min-width: 480px) {
+  .invite-modal-body {
+    padding: 1.5rem 1.75rem 1.75rem;
+  }
+}
+
+/* Anonymous toggle */
+.anon-toggle {
+  display: flex;
+  align-items: center;
+  gap: 0.65rem;
+  cursor: pointer;
+  margin-bottom: 1.25rem;
+  user-select: none;
+}
+
+.anon-toggle input[type="checkbox"] {
+  position: absolute;
+  opacity: 0;
+  width: 0;
+  height: 0;
+}
+
+.anon-toggle-track {
+  position: relative;
+  width: 40px;
+  height: 22px;
+  background: var(--border);
+  border-radius: 100px;
+  flex-shrink: 0;
+  transition: background 0.18s;
+}
+
+.anon-toggle-track::after {
+  content: '';
+  position: absolute;
+  top: 3px;
+  left: 3px;
+  width: 16px;
+  height: 16px;
+  background: #fff;
+  border-radius: 50%;
+  transition: transform 0.18s;
+  box-shadow: 0 1px 3px rgba(0,0,0,0.2);
+}
+
+.anon-toggle input:checked ~ .anon-toggle-track {
+  background: var(--accent);
+}
+
+.anon-toggle input:checked ~ .anon-toggle-track::after {
+  transform: translateX(18px);
+}
+
+.anon-toggle-label {
+  font-size: 0.92rem;
+  color: var(--text-muted);
+}
+
+.anon-toggle input:checked ~ .anon-toggle-track + .anon-toggle-label {
+  color: var(--accent);
+}
+
+.field-optional {
+  font-size: 0.8rem;
+  color: var(--text-muted);
+  font-style: italic;
+}
+
+.invite-modal-actions {
+  display: flex;
+  gap: 0.75rem;
+  margin-top: 0.5rem;
+}
+
+.invite-modal-actions .btn {
+  flex: 1;
+}
 
 /* ── Floating Feedback Widget ── */
 .feedback-widget {
